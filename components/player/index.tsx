@@ -404,6 +404,7 @@ export const VideoPlayer = ({ itemId }: { itemId: string }) => {
           ref={player}
           style={styles.video}
           source={streamInfo.url}
+          speed={rate}
           onPlaybackStateChange={({ nativeEvent }) => {
             setPlaybackState(nativeEvent.state);
             setIsPlaying(nativeEvent.isPlaying);
