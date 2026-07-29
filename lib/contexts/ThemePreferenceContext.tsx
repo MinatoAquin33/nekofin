@@ -1,6 +1,6 @@
 import { storage } from '@/lib/storage';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { Appearance, ColorSchemeName } from 'react-native';
+import { Appearance, ColorSchemeName, Platform } from 'react-native';
 
 export type ThemePreference = 'system' | 'light' | 'dark';
 export type ResolvedColorScheme = 'light' | 'dark';
@@ -21,6 +21,15 @@ function resolveColorScheme(colorScheme: ColorSchemeName | null | undefined): Re
 }
 
 function applyTheme(preference: ThemePreference): ResolvedColorScheme {
+  if (Platform.OS === 'web') {
+    const colorScheme =
+      preference === 'system' ? resolveColorScheme(Appearance.getColorScheme()) : preference;
+    if (typeof document !== 'undefined') {
+      document.documentElement.style.colorScheme = colorScheme;
+    }
+    return colorScheme;
+  }
+
   const colorScheme: ColorSchemeName = preference === 'system' ? 'unspecified' : preference;
   Appearance.setColorScheme(colorScheme);
   return resolveColorScheme(Appearance.getColorScheme());

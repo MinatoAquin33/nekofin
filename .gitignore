@@ -55,3 +55,7 @@ modules/*/android/.gradle
 
 .yalc
 yalc.lock
+
+# Desktop build outputs
+/dist-web
+/artifacts

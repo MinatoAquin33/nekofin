@@ -12,7 +12,9 @@
     "test:watch": "vitest",
     "lint": "lint-staged",
     "prepare": "husky",
-    "lint:commit": "commitlint --edit"
+    "lint:commit": "commitlint --edit",
+    "build:web": "expo export --platform web --output-dir dist-web --clear",
+    "build:windows": "bun run build:web && node desktop/package-windows.cjs"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [
@@ -92,6 +94,7 @@
     "@ianvs/prettier-plugin-sort-imports": "^4.5.1",
     "@types/react": "~19.2.16",
     "@typescript-eslint/eslint-plugin": "^8.60.1",
+    "electron": "43.2.0",
     "eslint": "^9.25.0",
     "eslint-config-expo": "~57.0.0",
     "eslint-plugin-react-hooks": "^7.0.0",
@@ -121,5 +124,8 @@
   },
   "patchedDependencies": {
     "react-native-ios-utilities@5.2.0": "patches/react-native-ios-utilities@5.2.0.patch"
-  }
+  },
+  "trustedDependencies": [
+    "electron"
+  ]
 }
